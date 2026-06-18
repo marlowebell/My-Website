@@ -1,0 +1,378 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #345;
+  min-height: 100vh;
+  transition: background 0.5s ease;
+}
+
+/* COLOR THEMES */
+
+.sky-theme {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255,248,212,0.85) 0 14%, rgba(255,223,132,0.35) 18%, transparent 22%),
+    linear-gradient(180deg, #c6e8ff 0%, #9dd8ff 45%, #7cc6ff 90%);
+  background-repeat: no-repeat;
+}
+
+.yellow-theme {
+  /* Sunset base for the theme (used as the 'sunset' option) */
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255,248,212,0.95) 0 12%, rgba(255,223,132,0.5) 22%, transparent 26%),
+    linear-gradient(180deg, #ffedda 0%, #ffd1b8 45%, #ffb19a 85%);
+  background-repeat: no-repeat;
+}
+
+.purple-theme {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,0.7) 0 8%, transparent 9%),
+    radial-gradient(circle at 80% 10%, rgba(255,255,255,0.5) 0 7%, transparent 8%),
+    linear-gradient(135deg, #eadcff, #fff9ff);
+}
+
+/* Bakery / Cafe Theme */
+.bakery-theme {
+  background-color: #f1e0cc;
+  background-image:
+    radial-gradient(circle at 50% 95%, rgba(255, 248, 236, 0.9) 0%, transparent 38%),
+    url('assets/bakery-pattern.svg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 120% auto;
+}
+
+body.bakery-theme .hero::before {
+  /* remove the sun for bakery theme */
+  display: none;
+}
+
+body.bakery-theme .hero::after {
+  /* soft warm wave overlay without circular patterns */
+  height: 70%;
+  background: linear-gradient(180deg, transparent 58%, rgba(210,160,110,0.12) 59%, rgba(210,160,110,0.18) 66%);
+  background-repeat: no-repeat;
+  animation: wave-move-big 18s linear infinite;
+}
+
+body.bakery-theme .card {
+  background: rgba(255, 250, 244, 0.92);
+  border: 2px solid rgba(230, 200, 165, 0.55);
+}
+
+/* restore white boxed hero content when bakery theme is active */
+body.bakery-theme .hero-content {
+  background: rgba(255,255,255,0.94);
+  padding: 28px 32px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(80,80,80,0.08);
+  display: inline-block;
+}
+
+/* Put the bakery artwork in the hero, centered and visible */
+body.bakery-theme .hero {
+  background-image: url('assets/bakery-pattern.svg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* remove extra top margin so heading stays centered */
+body.bakery-theme .hero-content {
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Floating bakery decorations around hero text */
+/* removed extra floating decorations for a simpler café background */
+
+body.bakery-theme .hero::before {
+  display: none;
+}
+
+body.bakery-theme .hero {
+  perspective: none;
+}
+
+main {
+  position: relative;
+}
+
+/* Float animation for gentle bobbing */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+@keyframes wave-move {
+  100% {
+    background-position: 0 0, 0 0, 0 140px;
+  }
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 90vh;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(255,248,212,1) 0%, rgba(255,223,132,0.95) 48%, rgba(255,223,132,0.4) 75%);
+  border-radius: 50%;
+  box-shadow: 0 0 100px rgba(255,223,132,0.45);
+  z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85%;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.18) 0 8px, transparent 8px 40px);
+  animation: wave-move 12s linear infinite;
+  z-index: 0;
+}
+
+/* Big, fast-moving blue waves for the sunset theme (applies when body has .yellow-theme) */
+body.yellow-theme .hero::after {
+  /* layered shapes to simulate large moving waves (taller) */
+  height: 70%;
+  background: linear-gradient(180deg, transparent 58%, rgba(124,198,255,0.16) 59%, rgba(124,198,255,0.20) 66%),
+              radial-gradient(circle at 10% 80%, rgba(124,198,255,0.28) 0 28%, transparent 30%),
+              radial-gradient(circle at 60% 85%, rgba(115,185,255,0.28) 0 30%, transparent 32%);
+  background-size: 100% 140px, 60% 360px, 70% 380px;
+  background-position: 0 0, 0 20px, 40% 50px;
+  background-repeat: repeat-x, repeat-x, repeat-x;
+  animation: wave-move-big 14s linear infinite;
+}
+
+@keyframes wave-move-big {
+  0% {
+    background-position: 0 0, 0 10px, 40% 30px;
+  }
+  50% {
+    background-position: 0 30px, -240px 30px, 20% 10px;
+  }
+  100% {
+    background-position: 0 0, 0 10px, 40% 30px;
+  }
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  padding: 15px 20px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(80, 120, 140, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-size: 28px;
+  color: #4b7c92;
+  letter-spacing: 1px;
+}
+
+.theme-button,
+.main-button {
+  border: none;
+  background: white;
+  color: #4b7c92;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(90, 120, 140, 0.18);
+  transition: 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.theme-button:hover,
+.main-button:hover {
+  transform: translateY(-3px);
+  background: #f7fbff;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.sparkle {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 58px;
+  color: #3f7188;
+  margin-bottom: 15px;
+}
+
+.tagline {
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+/* MAIN CONTENT */
+
+main {
+  width: min(1000px, 92%);
+  margin: 0 auto 50px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  margin: 25px 0;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(80, 120, 140, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+  .card h2 {
+    color: #4b7c92;
+    font-size: 30px;
+    margin-bottom: 15px;
+  }
+
+  .card p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .mini-card p,
+  .project-box p,
+  .accordion-card p {
+    display: none;
+    margin: 0;
+  }
+
+  .mini-card:hover p,
+  .project-box:hover p,
+  .card-row > .card:hover p {
+    display: block;
+  }
+
+  .accordion-card h2 {
+    cursor: default;
+  }
+
+  .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-row .card {
+  margin: 0;
+}
+
+.mini-card,
+.project-box {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 22px;
+  border-radius: 25px;
+  box-shadow: 0 6px 15px rgba(80, 120, 140, 0.1);
+  transition: 0.3s ease;
+}
+
+.mini-card:hover,
+.project-box:hover {
+  transform: translateY(-5px);
+}
+
+.mini-card h3,
+.project-box h3 {
+  color: #43758c;
+  margin-bottom: 10px;
+}
+
+.project-box {
+  margin-top: 15px;
+}
+
+.project-box.small p {
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #4b7c92;
+  font-weight: bold;
+}
+
+/* PHONE/TABLET FRIENDLY */
+
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .tagline {
+    font-size: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    margin-top: 90px;
+  }
+}

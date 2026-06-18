@@ -1,1 +1,115 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marlowe's Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="sky-theme">
+
+  <header class="hero">
+    <nav>
+      <h2 class="logo">Marlowe</h2>
+      <button onclick="changeTheme()" class="theme-button">Change Color</button>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Hi, I'm Marlowe!</h1>
+      <p class="tagline">
+        This is my project and stuff about me!
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="card">
+      <h2>About Me</h2>
+      <p>
+        Hi! My name is Marlowe. I am 11 years old and I love dogs, cheer,
+        dance, gymnastics, and playing Roblox. I enjoy hanging out with my
+        friends, shopping, going to the beach, doing fun challenges, and
+        relaxing. I have one older brother and a dog named Goldie, who is a
+        Cavapoo-Bichon. I like shells, clothing, and my favorite colors are
+        butter yellow, sky blue, really light purple, and light pink. I love
+        butter yellow the most, and I also like squishies.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Things I Love</h2>
+
+      <div class="grid">
+        <div class="mini-card">
+          <h3>Dance</h3>
+          <p>I love dancing and music, and I enjoy choreographing with my friends.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Cheer</h3>
+          <p>Cheer is my favorite sport! I love doing lifts, being a flyer,
+             cheering, and doing gymnastics.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Gymnastics</h3>
+          <p>I enjoy learning skills, flips, stretches, and routines.</p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Beach Vibes</h3>
+          <p>I love shells, dolphins, soft colors, and ocean-inspired style.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="card-row">
+      <section class="card accordion-card">
+        <h2>About the Project</h2>
+        <p>
+          Bakey Boss is a fun baking café game website where players run their own bakery and serve customers. The goal is to take the correct food orders, avoid mistakes, serve customers quickly, and keep both customers and the boss (Karen) happy. When you make a mistake, the Rage Meter increases. If the Rage Meter reaches the maximum level, the boss (Karen) appears and fires the player, causing them to lose the game. Players must manage their time, complete orders, and keep the bakery running smoothly to earn tips and become the best baking player. Overall, my team (Emma, Arun, Ayush, and I) worked together to make this cafe website.
+        </p>
+      </section>
+
+      <section class="card accordion-card">
+        <h2>My Job</h2>
+        <p>
+          I help write the website content and design the Bakey Boss game website. I am the storyteller. The storyteller gives my team and the project its voice. My job is to find the words that make everything my team does meaningful, special, and hopefully worth remembering.
+        </p>
+      </section>
+    </div>
+    <section class="card">
+      <h2>My Hobbies</h2>
+      <p>
+        I love baking, cheer, hanging out with my friends, Roblox, challenges,
+        sleepovers, trampolining, shopping, going to the beach, summer, and so much more.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made by Marlowe</p>
+  </footer>
+
+  <div class="ocean">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+
+  <script>
+    let themes = ["sky-theme", "yellow-theme", "purple-theme", "bakery-theme"];
+    let currentTheme = 0;
+
+    function changeTheme() {
+      document.body.classList.remove(themes[currentTheme]);
+      currentTheme = (currentTheme + 1) % themes.length;
+      document.body.classList.add(themes[currentTheme]);
+    }
+  </script>
+
+</body>
+</html>

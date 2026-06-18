@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'>
+  <rect width='480' height='480' fill='transparent'/>
+
+  <!-- Simplified bakery pattern: 3 donuts, 3 coffee cups, 3 cookies, 3 cupcakes -->
+
+  <!-- Donuts -->
+  <g transform='translate(70,90) rotate(-10)'>
+    <circle cx='0' cy='0' r='32' fill='#eab57a'/>
+    <circle cx='0' cy='0' r='12' fill='#f5d0a9'/>
+  </g>
+  <g transform='translate(240,70) rotate(12)'>
+    <circle cx='0' cy='0' r='30' fill='#edbb80'/>
+    <circle cx='0' cy='0' r='11' fill='#f5d0a9'/>
+  </g>
+  <g transform='translate(370,210) rotate(-18)'>
+    <circle cx='0' cy='0' r='28' fill='#e6a86a'/>
+    <circle cx='0' cy='0' r='10' fill='#f5d0a9'/>
+  </g>
+
+  <!-- Coffee cups -->
+  <g transform='translate(110,200)'>
+    <path d='M0 0 h44 v26 a10 10 0 0 1 -10 10 h-24 a10 10 0 0 1 -10 -10 z' fill='#fff7ef' stroke='#cfa07a' stroke-width='2'/>
+    <path d='M40 6 a10 10 0 0 1 0 20' fill='none' stroke='#cfa07a' stroke-width='3'/>
+  </g>
+  <g transform='translate(280,180) rotate(-12)'>
+    <path d='M0 0 h44 v28 a8 8 0 0 1 -8 8 h-28 a8 8 0 0 1 -8 -8 z' fill='#fff7ef' stroke='#cfa07a' stroke-width='2'/>
+  </g>
+  <g transform='translate(430,110) rotate(10)'>
+    <path d='M0 0 h36 v22 a6 6 0 0 1 -6 6 h-24 a6 6 0 0 1 -6 -6 z' fill='#fff7ef' stroke='#cfa07a' stroke-width='2'/>
+  </g>
+
+  <!-- Cookies -->
+  <g transform='translate(70,280) rotate(8)'>
+    <circle cx='0' cy='0' r='22' fill='#d99b6c'/>
+    <circle cx='6' cy='-8' r='3' fill='#8b4b2b'/>
+    <circle cx='-8' cy='6' r='2.6' fill='#8b4b2b'/>
+  </g>
+  <g transform='translate(240,310) rotate(-6)'>
+    <circle cx='0' cy='0' r='20' fill='#d79a6a'/>
+    <circle cx='6' cy='-6' r='2.6' fill='#7a3f28'/>
+  </g>
+  <g transform='translate(360,360) rotate(14)'>
+    <circle cx='0' cy='0' r='18' fill='#d99b6c'/>
+    <circle cx='-6' cy='-4' r='2.2' fill='#7a3f28'/>
+  </g>
+
+  <!-- Cupcakes -->
+  <g transform='translate(180,400) rotate(-10)'>
+    <ellipse cx='0' cy='0' rx='16' ry='10' fill='#ffd7e0'/>
+    <rect x='-16' y='8' width='32' height='24' rx='4' fill='#f3d1a6' stroke='#ddb08a' stroke-width='1'/>
+  </g>
+  <g transform='translate(330,280) rotate(8)'>
+    <ellipse cx='0' cy='0' rx='18' ry='12' fill='#ffd7e0'/>
+    <rect x='-18' y='8' width='36' height='28' rx='4' fill='#f3d1a6' stroke='#ddb08a' stroke-width='1'/>
+  </g>
+  <g transform='translate(50,380) rotate(6)'>
+    <ellipse cx='0' cy='0' rx='14' ry='9' fill='#ffd7e0'/>
+    <rect x='-14' y='8' width='28' height='22' rx='4' fill='#f3d1a6' stroke='#ddb08a' stroke-width='1'/>
+  </g>
+</svg>
